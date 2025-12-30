@@ -1,10 +1,34 @@
 import { Bookmark, Play } from "lucide-react";
 import HeroBg from "../assets/herobg2.jpg";
+import { useEffect, useState } from "react";
 const Hero = () => {
+  const [movie, setMovie] = useState(null);
+  const options = {
+  method: 'GET',
+  headers: {
+    accept: 'application/json',
+    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxOTUyMmNkOTgyOTJmOGVmYTQ5OWM1Mzk3MDAzM2E2ZSIsIm5iZiI6MTc2MzI1OTU2MC41MzcsInN1YiI6IjY5MTkzNGE4YTRhMWM5NmNjODMxZDVjMCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.xyKZKbnNSjVhCySBz2tD5XORtf1VheJ4UoL9rYtGQqo'
+  }
+};
+useEffect(()=>{
+  fetch('https://api.themoviedb.org/3/movie/upcoming?language=en-US&page=1', options)
+    .then(res => res.json())
+    .then(res => {
+      if(res.results && res.results.length>0){
+        const randomIndex = Math.floor(Math.random()*res.results.length);
+        setMovie(res.results[randomIndex])
+      }
+    })
+    .catch(err => console.error(err));
+
+},[])
+if(!movie){
+  return <p>Loading...</p>
+}
   return (
     <div className="text-white relative">
       <img
-        src={HeroBg}
+        src={`https://image.tmdb.org/t/p/original/${movie.backdrop_path}`}
         alt="bg-img"
         className="w-full rounded-2xl h-120 object-center object-cover"
       />
